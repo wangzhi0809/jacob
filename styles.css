@@ -581,38 +581,81 @@ button:focus-visible {
   color: var(--gold);
 }
 
-/* Skills */
+/* Skills (五大核心能力) */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.05rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.1rem;
 }
 
 .skill-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.4rem;
+  padding: 1.45rem;
   box-shadow: var(--shadow);
   backdrop-filter: blur(10px);
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .skill-card:hover {
   border-color: var(--border-strong);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.skill-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--btn-text);
+  background: var(--gold-gradient);
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
 }
 
 .skill-card h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.06rem;
+  margin: 0;
+  font-size: 1.08rem;
   color: var(--gold-bright);
 }
 
 .skill-card p {
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
   font-size: 0.9rem;
   color: var(--text-muted);
+}
+
+.skill-points {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.89rem;
+  color: var(--text);
+}
+
+.skill-points li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.skill-points li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
 }
 
 .tag-list {
@@ -767,6 +810,59 @@ button:focus-visible {
   margin: 0;
   font-size: 0.92rem;
   color: var(--text-muted);
+}
+
+/* Manifesto (从 0 到 1 落地理念) */
+.manifesto-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.manifesto-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--gold-gradient);
+}
+
+.manifesto-lead {
+  margin: 0.85rem 0 0;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.manifesto-body {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.95rem;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+.manifesto-body p {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.manifesto-motto {
+  margin: 1.4rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Contact */

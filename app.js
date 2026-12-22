@@ -57,6 +57,43 @@
     });
   }
 
+  function renderSkills() {
+    const grid = document.getElementById("skills-grid");
+    if (!grid) return;
+    grid.replaceChildren();
+    (data.skills || []).forEach((group) => {
+      const card = el("article", { className: "skill-card" });
+      const top = el("div");
+
+      const head = el("div", { className: "skill-head" });
+      if (group.index) {
+        head.appendChild(el("span", { className: "skill-index", text: group.index }));
+      }
+      head.appendChild(el("h3", { text: group.category }));
+      top.appendChild(head);
+
+      if (group.summary) {
+        top.appendChild(el("p", { text: group.summary }));
+      }
+
+      if (group.points && group.points.length) {
+        const pointsList = el("ul", { className: "skill-points" });
+        group.points.forEach((pt) => {
+          pointsList.appendChild(el("li", { text: pt }));
+        });
+        top.appendChild(pointsList);
+      }
+
+      const tags = el("ul", { className: "tag-list" });
+      (group.items || []).forEach((skill) => {
+        tags.appendChild(el("li", { className: "tag", text: skill }));
+      });
+
+      card.append(top, tags);
+      grid.appendChild(card);
+    });
+  }
+
   function renderCases(activeCategory) {
     const grid = document.getElementById("cases-grid");
     if (!grid) return;
@@ -159,119 +196,25 @@
     renderCases(current);
   }
 
-  function renderSkills() {
-    const grid = document.getElementById("skills-grid");
-    grid.replaceChildren();
-    (data.skills || []).forEach((group) => {
-      const card = el("article", { className: "skill-card" });
-      const title = el("h3", { text: group.category });
-      const desc = el("p", { text: group.summary });
-      const list = el("ul", { className: "tag-list" });
-      (group.items || []).forEach((skill) => {
-        list.appendChild(el("li", { className: "tag", text: skill }));
+  function renderManifesto() {
+    const m = data.manifesto;
+    if (!m) return;
+    const eyebrow = document.getElementById("manifesto-eyebrow");
+    const heading = document.getElementById("vision-heading");
+    const lead = document.getElementById("manifesto-lead");
+    const body = document.getElementById("manifesto-body");
+    const motto = document.getElementById("manifesto-motto");
+
+    if (eyebrow) eyebrow.textContent = m.eyebrow;
+    if (heading) heading.textContent = m.title;
+    if (lead) lead.textContent = m.lead;
+    if (body) {
+      body.replaceChildren();
+      (m.paragraphs || []).forEach((text) => {
+        body.appendChild(el("p", { text }));
       });
-      card.append(title, desc, list);
-      grid.appendChild(card);
-    });
-  }
-
-  function renderProjects(activeTag) {
-    const grid = document.getElementById("projects-grid");
-    grid.replaceChildren();
-    const list = (data.projects || []).filter(
-      (p) => activeTag === "全部" || (p.tags || []).includes(activeTag)
-    );
-
-    list.forEach((project) => {
-      const card = el("article", { className: "project-card" });
-      const body = el("div");
-      body.append(
-        el("h3", { text: project.title }),
-        el("p", { text: project.description })
-      );
-
-      const tags = el("ul", { className: "tag-list" });
-      (project.tags || []).forEach((tag) => {
-        tags.appendChild(el("li", { className: "tag", text: tag }));
-      });
-      body.appendChild(tags);
-
-      const links = el("div", { className: "project-links" });
-      if (project.repoUrl) {
-        links.appendChild(
-          el("a", {
-            text: "源码仓库 ↗",
-            attrs: {
-              href: project.repoUrl,
-              target: "_blank",
-              rel: "noopener noreferrer",
-            },
-          })
-        );
-      }
-      if (project.demoUrl) {
-        const isAnchor = project.demoUrl.startsWith("#");
-        links.appendChild(
-          el("a", {
-            text: isAnchor ? "合作咨询 →" : "在线演示 ↗",
-            attrs: isAnchor
-              ? { href: project.demoUrl }
-              : {
-                  href: project.demoUrl,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                },
-          })
-        );
-      }
-
-      card.append(body, links);
-      grid.appendChild(card);
-    });
-  }
-
-  function initProjectFilters() {
-    const bar = document.getElementById("project-filters");
-    const tags = new Set(["全部"]);
-    (data.projects || []).forEach((p) => {
-      (p.tags || []).forEach((t) => tags.add(t));
-    });
-
-    let current = "全部";
-    const buttons = [];
-
-    tags.forEach((tag) => {
-      const btn = el("button", {
-        className: "filter-btn",
-        text: tag,
-        attrs: { type: "button", "aria-pressed": tag === current ? "true" : "false" },
-      });
-      btn.addEventListener("click", () => {
-        current = tag;
-        buttons.forEach((b) =>
-          b.setAttribute("aria-pressed", b.textContent === current ? "true" : "false")
-        );
-        renderProjects(current);
-      });
-      buttons.push(btn);
-      bar.appendChild(btn);
-    });
-
-    renderProjects(current);
-  }
-
-  function renderJourney() {
-    const list = document.getElementById("journey-list");
-    list.replaceChildren();
-    (data.journey || []).forEach((item) => {
-      const li = el("li", { className: "timeline-item" });
-      li.append(
-        el("span", { className: "timeline-period", text: item.period }),
-        el("h3", { className: "timeline-title", text: item.title }),
-        el("p", { className: "timeline-desc", text: item.description })
-      );
-      list.appendChild(li);
-    });
+    }
+    if (motto) motto.textContent = m.motto;
   }
 
   function initContact() {
@@ -346,10 +289,9 @@
   }
 
   renderProfile();
-  initCaseFilters();
   renderSkills();
-  initProjectFilters();
-  renderJourney();
+  initCaseFilters();
+  renderManifesto();
   initContact();
   initTheme();
 })();
