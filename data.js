@@ -1,17 +1,17 @@
 /**
- * Jacob 个人主页核心配置文件
+ * Jacob 个人主页核心配置文件（黑金科技版）
  * ----------------------------------------------------
  * 后续只需修改本文件并提交到 GitHub，页面就会自动更新。
  */
 window.SITE_DATA = {
   // 基本信息
   profile: {
-    brand: "Jacob",
-    pageTitle: "Jacob | 海外运营 · 跨境技术服务 · AI 软件开发",
-    status: "开放跨境出海、技术开发与供应链合作",
+    brand: "JACOB",
+    pageTitle: "Jacob | 海外运营 · 独立站 · AI 软件开发 · 跨境供应链",
+    status: "开放跨境出海、成品定制与供应链合作",
     headline: "你好，我是 Jacob",
     subtitle:
-      "深耕海外社媒运营、跨境电商技术服务与品牌独立站搭建，熟练使用 GPT、Codex、Claude Code 交付定制软件项目，同时具备微耕机、涂料、耳机等线下源头供应链资源。",
+      "深耕海外社媒运营、跨境电商独立站与纯净海外网络搭建，熟练使用 GPT、Codex、Claude Code 交付定制软件成品，同时整合微耕机、涂料、耳机等线下源头供应链资源。",
     avatar: "./avatar.jpg",
     avatarAlt: "Jacob 个人形象照",
     githubUrl: "https://github.com/wangzhi0809",
@@ -20,12 +20,92 @@ window.SITE_DATA = {
     whatsapp: "8613996808861",
     footerText: "© 2026 Jacob · Hosted on GitHub Pages",
     highlights: [
-      { label: "海外增长", value: "TikTok / IG / YT / X 运营推广" },
-      { label: "跨境技术", value: "独立站搭建 · 海外网络环境" },
-      { label: "AI 开发", value: "GPT · Codex · Claude Code" },
-      { label: "线下资源", value: "微耕机 · 涂料 · 耳机源头供应" },
+      { label: "海外增长", value: "TikTok / IG / YT / X 全链路运营" },
+      { label: "跨境技术", value: "品牌独立站 · 纯净海外网络" },
+      { label: "AI 研发", value: "GPT · Codex · Claude Code 交付" },
+      { label: "实体货源", value: "微耕机 · 涂料 · 耳机源头供应" },
     ],
   },
+
+  // 成品案例分享（支持顶部按 category 自动筛选，随时可替换为你的真实案例链接）
+  cases: [
+    {
+      category: "独立站 × 实体出海",
+      code: "CASE 01",
+      title: "农机微耕机海外品牌独立站与 B2B 询盘闭环",
+      summary:
+        "结合国内源头微耕机工厂供应链，搭建面向海外农场主与经销商的多语言独立站，配合 YouTube 实拍测试视频与 TikTok 短视频引流，直接沉淀 WhatsApp 询盘。",
+      metrics: [
+        { value: "全链路落地", label: "建站 + 引流 + 供货" },
+        { value: "直连询盘", label: "WhatsApp / 表单转化" },
+      ],
+      deliverables: [
+        "高转化产品展示独立站 + 响应式移动端适配",
+        "YouTube / TikTok 农机实测内容矩阵运营",
+        "微耕机源头工厂直供与海外选品对接",
+      ],
+      tags: ["独立站", "微耕机", "YouTube", "TikTok"],
+      ctaText: "咨询同类成品 →",
+      ctaUrl: "#contact",
+    },
+    {
+      category: "海外社媒矩阵",
+      code: "CASE 02",
+      title: "TikTok / IG / X 多平台出海账号基建与网络环境方案",
+      summary:
+        "针对跨境电商团队与个人出海项目，搭建纯净、稳定的海外业务网络环境，完成多平台账号冷启动、养号规范与自然流 + 投放协同推广。",
+      metrics: [
+        { value: "4 大平台", label: "TikTok / IG / YT / X" },
+        { value: "环境隔离", label: "纯净海外网络配套" },
+      ],
+      deliverables: [
+        "独立纯净海外网络与账号安全隔离方案",
+        "TikTok / Instagram / Twitter (X) 起号与内容分发",
+        "社媒主页导流独立站与私域承接流程",
+      ],
+      tags: ["海外运营", "纯净网络", "社媒推广"],
+      ctaText: "获取搭建方案 →",
+      ctaUrl: "#contact",
+    },
+    {
+      category: "AI 定制软件",
+      code: "CASE 03",
+      title: "GPT / Codex / Claude Code 驱动的效率软件与自动化项目",
+      summary:
+        "运用 GPT、OpenAI Codex 与 Claude Code 构建快速开发工作流，面向跨境卖家与中小团队交付轻量 Web 应用、批量自动化脚本与专属展示站点。",
+      metrics: [
+        { value: "极速交付", label: "AI 协同全栈开发" },
+        { value: "零运维成本", label: "支持静态托管与轻部署" },
+      ],
+      deliverables: [
+        "个人/企业展示官网与营销落地页定制",
+        "跨境运营效率脚本与数据自动化处理工具",
+        "源码交付，支持持续迭代与二次扩展",
+      ],
+      tags: ["GPT", "Codex", "Claude Code", "软件成品"],
+      ctaText: "查看 GitHub / 定制 →",
+      ctaUrl: "https://github.com/wangzhi0809",
+    },
+    {
+      category: "供应链出海",
+      code: "CASE 04",
+      title: "蓝牙耳机 & 工业/建筑涂料 源头供应链跨境合作",
+      summary:
+        "整合国内高性价比蓝牙耳机与专业涂料线下货源资源，可为跨境卖家提供稳定供货，或联合打造垂直品类独立站与海外社媒品牌曝光。",
+      metrics: [
+        { value: "源头直供", label: "耳机 / 涂料 / 微耕机" },
+        { value: "灵活合作", label: "供货 / 联合出海" },
+      ],
+      deliverables: [
+        "蓝牙耳机、工业与建筑涂料稳定线下货源对接",
+        "配套海外视觉包装、独立站页面与社媒推广",
+        "支持小单试跑与长期 B2B 渠道合作",
+      ],
+      tags: ["蓝牙耳机", "涂料资源", "跨境供货"],
+      ctaText: "对接货源资源 →",
+      ctaUrl: "#contact",
+    },
+  ],
 
   // 核心技能与业务能力
   skills: [
@@ -81,7 +161,7 @@ window.SITE_DATA = {
     },
   ],
 
-  // 代表能力 / 开源与合作项目（支持顶部标签筛选）
+  // 可交付服务与项目（支持顶部标签筛选）
   projects: [
     {
       title: "海外社媒矩阵搭建与流量推广方案",

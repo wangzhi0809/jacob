@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
     <meta
       name="description"
-      content="个人主页与技能作品集 — 基于 GitHub Pages 免费托管"
+      content="Jacob 个人主页 — 海外运营、品牌独立站、跨境电商技术服务、AI 定制软件开发与线下供应链成品案例"
     />
-    <title>个人主页 | Skills & Portfolio</title>
+    <title>Jacob | 黑金科技 · 海外运营与跨境技术服务</title>
     <link rel="stylesheet" href="./styles.css" />
     <script>
       (function () {
@@ -16,32 +16,44 @@
           var saved = localStorage.getItem("theme");
           if (saved === "light" || saved === "dark") {
             document.documentElement.dataset.theme = saved;
+          } else {
+            document.documentElement.dataset.theme = "dark";
           }
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
+    <div class="tech-backdrop" aria-hidden="true">
+      <div class="tech-grid"></div>
+      <div class="tech-glow tech-glow-1"></div>
+      <div class="tech-glow tech-glow-2"></div>
+    </div>
+
     <a class="skip-link" href="#main-content">跳到主要内容</a>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#top" id="brand-name">Portfolio</a>
+        <a class="brand" href="#top" id="brand-name">
+          <span class="brand-mark" aria-hidden="true">◆</span>
+          <span id="brand-text">JACOB</span>
+        </a>
         <nav class="site-nav" aria-label="主导航">
-          <a href="#skills">技能</a>
-          <a href="#projects">项目</a>
-          <a href="#journey">经历</a>
-          <a href="#contact">联系</a>
+          <a href="#cases">成品案例</a>
+          <a href="#skills">核心技能</a>
+          <a href="#projects">业务服务</a>
+          <a href="#journey">履历</a>
+          <a href="#contact">联系合作</a>
         </nav>
         <button
           type="button"
           class="theme-toggle"
           id="theme-toggle"
-          aria-label="切换深色或浅色主题"
+          aria-label="切换黑金或浅金主题"
           title="切换主题"
         >
-          <span class="theme-icon" aria-hidden="true">◐</span>
-          <span class="theme-label" id="theme-label">主题</span>
+          <span class="theme-icon" aria-hidden="true">✦</span>
+          <span class="theme-label" id="theme-label">浅金</span>
         </button>
       </div>
     </header>
@@ -52,19 +64,19 @@
           <div class="hero-content">
             <div class="hero-badge" id="hero-status">
               <span class="status-dot" aria-hidden="true"></span>
-              <span id="hero-status-text">开放交流与合作</span>
+              <span id="hero-status-text">开放跨境出海、技术开发与供应链合作</span>
             </div>
             <h1 class="hero-title" id="hero-title">你好，我是 Jacob</h1>
             <p class="hero-subtitle" id="hero-subtitle">
-              专注海外社媒运营、跨境电商独立站与技术服务，并结合 AI 开发与线下实体供应链资源，助力品牌高效出海。
+              专注海外社媒运营、跨境电商独立站与技术服务，结合 AI 软件开发与线下源头供应链资源，助力项目高效出海。
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">业务与作品</a>
-              <a class="btn btn-secondary" href="#contact">联系合作</a>
+              <a class="btn btn-primary" href="#cases">查看成品案例</a>
+              <a class="btn btn-secondary" href="#contact">直接联系合作</a>
               <a
                 class="btn btn-ghost"
                 id="hero-github-link"
-                href="https://github.com"
+                href="https://github.com/wangzhi0809"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -73,6 +85,8 @@
             </div>
           </div>
           <div class="hero-avatar-wrap" id="hero-avatar-wrap">
+            <span class="avatar-corner tl" aria-hidden="true"></span>
+            <span class="avatar-corner br" aria-hidden="true"></span>
             <img
               id="hero-avatar"
               class="hero-avatar"
@@ -87,12 +101,29 @@
         <dl class="hero-highlights" id="hero-highlights" aria-label="核心亮点"></dl>
       </section>
 
+      <section class="section container" id="cases" aria-labelledby="cases-heading">
+        <div class="section-head">
+          <p class="section-eyebrow">FEATURED CASE STUDIES</p>
+          <h2 class="section-title" id="cases-heading">成品案例分享</h2>
+          <p class="section-desc">
+            精选独立站、海外社媒矩阵、AI 定制软件与实体供应链出海落地案例，支持按领域筛选查看。
+          </p>
+        </div>
+        <div
+          class="filter-bar"
+          id="case-filters"
+          role="group"
+          aria-label="按行业领域筛选成品案例"
+        ></div>
+        <div class="cases-grid" id="cases-grid"></div>
+      </section>
+
       <section class="section container" id="skills" aria-labelledby="skills-heading">
         <div class="section-head">
-          <p class="section-eyebrow">SKILLS</p>
-          <h2 class="section-title" id="skills-heading">技能与工具栈</h2>
+          <p class="section-eyebrow">TECH &amp; CAPABILITIES</p>
+          <h2 class="section-title" id="skills-heading">核心技能与资源矩阵</h2>
           <p class="section-desc" id="skills-desc">
-            我日常使用的语言、框架、运维工具与擅长方向。
+            打通海外流量、独立站技术、AI 软件研发与国内实体供应链四维能力。
           </p>
         </div>
         <div class="skills-grid" id="skills-grid"></div>
@@ -100,10 +131,10 @@
 
       <section class="section container" id="projects" aria-labelledby="projects-heading">
         <div class="section-head">
-          <p class="section-eyebrow">PROJECTS</p>
-          <h2 class="section-title" id="projects-heading">开源项目与作品</h2>
+          <p class="section-eyebrow">SOLUTIONS &amp; PROJECTS</p>
+          <h2 class="section-title" id="projects-heading">可交付服务与开源项目</h2>
           <p class="section-desc">
-            可按标签筛选；点击卡片链接查看代码仓库或在线演示。
+            按标签快速筛选你关心的业务方向，点击即可联系对接或查看代码仓库。
           </p>
         </div>
         <div
@@ -117,8 +148,8 @@
 
       <section class="section container" id="journey" aria-labelledby="journey-heading">
         <div class="section-head">
-          <p class="section-eyebrow">JOURNEY</p>
-          <h2 class="section-title" id="journey-heading">经历与学习路径</h2>
+          <p class="section-eyebrow">TRACK RECORD</p>
+          <h2 class="section-title" id="journey-heading">专注方向与实践路径</h2>
         </div>
         <ol class="timeline" id="journey-list"></ol>
       </section>
@@ -126,10 +157,10 @@
       <section class="section container" id="contact" aria-labelledby="contact-heading">
         <div class="contact-card">
           <div>
-            <p class="section-eyebrow">CONTACT</p>
-            <h2 class="section-title" id="contact-heading">保持联系</h2>
+            <p class="section-eyebrow">DIRECT CONTACT</p>
+            <h2 class="section-title" id="contact-heading">商务合作与技术对接</h2>
             <p class="section-desc" id="contact-desc">
-              欢迎通过电话、微信或 WhatsApp 直接沟通海外运营、独立站开发与供应链合作。
+              欢迎通过电话、微信或 WhatsApp 直接沟通海外运营、独立站开发、AI 软件定制与供应链合作。
             </p>
           </div>
           <div class="contact-actions">
@@ -145,7 +176,7 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p id="footer-copy">© 2026 Portfolio. Hosted on GitHub Pages.</p>
+        <p id="footer-copy">© 2026 Jacob · Hosted on GitHub Pages</p>
         <a href="#top" class="back-to-top">返回顶部 ↑</a>
       </div>
     </footer>
