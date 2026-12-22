@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="个人主页与技能作品集 — 基于 GitHub Pages 免费托管"
+    />
+    <title>个人主页 | Skills & Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" id="brand-name">Portfolio</a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#skills">技能</a>
+          <a href="#projects">项目</a>
+          <a href="#journey">经历</a>
+          <a href="#contact">联系</a>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="切换深色或浅色主题"
+          title="切换主题"
+        >
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label" id="theme-label">主题</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero container" id="top">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="hero-badge" id="hero-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-status-text">开放交流与合作</span>
+            </div>
+            <h1 class="hero-title" id="hero-title">你好，我是 Jacob</h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+              专注海外社媒运营、跨境电商独立站与技术服务，并结合 AI 开发与线下实体供应链资源，助力品牌高效出海。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">业务与作品</a>
+              <a class="btn btn-secondary" href="#contact">联系合作</a>
+              <a
+                class="btn btn-ghost"
+                id="hero-github-link"
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+          <div class="hero-avatar-wrap" id="hero-avatar-wrap">
+            <img
+              id="hero-avatar"
+              class="hero-avatar"
+              src="./avatar.jpg"
+              alt="Jacob 个人形象照"
+              width="240"
+              height="240"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <dl class="hero-highlights" id="hero-highlights" aria-label="核心亮点"></dl>
+      </section>
+
+      <section class="section container" id="skills" aria-labelledby="skills-heading">
+        <div class="section-head">
+          <p class="section-eyebrow">SKILLS</p>
+          <h2 class="section-title" id="skills-heading">技能与工具栈</h2>
+          <p class="section-desc" id="skills-desc">
+            我日常使用的语言、框架、运维工具与擅长方向。
+          </p>
+        </div>
+        <div class="skills-grid" id="skills-grid"></div>
+      </section>
+
+      <section class="section container" id="projects" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <p class="section-eyebrow">PROJECTS</p>
+          <h2 class="section-title" id="projects-heading">开源项目与作品</h2>
+          <p class="section-desc">
+            可按标签筛选；点击卡片链接查看代码仓库或在线演示。
+          </p>
+        </div>
+        <div
+          class="filter-bar"
+          id="project-filters"
+          role="group"
+          aria-label="按技术标签筛选项目"
+        ></div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+
+      <section class="section container" id="journey" aria-labelledby="journey-heading">
+        <div class="section-head">
+          <p class="section-eyebrow">JOURNEY</p>
+          <h2 class="section-title" id="journey-heading">经历与学习路径</h2>
+        </div>
+        <ol class="timeline" id="journey-list"></ol>
+      </section>
+
+      <section class="section container" id="contact" aria-labelledby="contact-heading">
+        <div class="contact-card">
+          <div>
+            <p class="section-eyebrow">CONTACT</p>
+            <h2 class="section-title" id="contact-heading">保持联系</h2>
+            <p class="section-desc" id="contact-desc">
+              欢迎通过电话、微信或 WhatsApp 直接沟通海外运营、独立站开发与供应链合作。
+            </p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-primary" id="copy-phone-btn">
+              复制手机 / 微信
+            </button>
+            <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+            <div class="social-links" id="social-links"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p id="footer-copy">© 2026 Portfolio. Hosted on GitHub Pages.</p>
+        <a href="#top" class="back-to-top">返回顶部 ↑</a>
+      </div>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
